@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNTAX | Rewrite Reality</title>
+<meta name="description" content="SYNTAX — a dream-dark adventure where you rewrite reality itself. Type a line and the machine obeys.">
+<meta name="robots" content="noindex, noimageindex">
+<meta name="theme-color" content="#0d0b09">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SYNTAX">
+<meta property="og:title" content="SYNTAX | Rewrite Reality">
+<meta property="og:description" content="A dream-dark game about bending systems. Type a line and the machine obeys.">
+<meta property="og:url" content="https://syntaxdemo.github.io/">
+<meta property="og:image" content="https://syntaxdemo.github.io/assets/ss-6.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SYNTAX | Rewrite Reality">
+<meta name="twitter:description" content="A dream-dark game about bending systems. Type a line and the machine obeys.">
+<meta name="twitter:image" content="https://syntaxdemo.github.io/assets/ss-6.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+
+<a class="skip-link" href="#top">Skip to content</a>
+
+<!-- BOOT PRELOADER (once per session) -->
+<div id="preloader" aria-hidden="true">
+  <div class="boot-screen">
+    <p class="boot-line">SYNTAX KOMPLEX — BIOS v2.0.77</p>
+    <p class="boot-line">ink.sys ............ <b class="ok">OK</b></p>
+    <p class="boot-line">sanity.dll ......... <b class="ok">OK</b></p>
+    <p class="boot-line">door.locked ........ <b class="bad">TRUE</b></p>
+    <p class="boot-line">light .............. <b class="bad">OFF</b></p>
+    <p class="boot-line">loading room-07 <span class="boot-dots">...</span></p>
+    <p class="boot-skip">[ click anywhere to skip ]</p>
+  </div>
+</div>
+
+<!-- ATMOSPHERE LAYERS -->
+<canvas id="grain" aria-hidden="true"></canvas>
+<div class="crt-scanlines" aria-hidden="true"></div>
+<div class="crt-vignette" aria-hidden="true"></div>
+
+<header class="nav">
+  <div id="progress" aria-hidden="true"></div>
+  <a href="#top" class="logo">SYNTAX <span class="file-no">— file 07</span></a>
+  <nav aria-label="Sections">
+    <a href="#story">Notes</a>
+    <a href="#how">Method</a>
+    <a href="#terminal-section">Terminal</a>
+    <a href="#gallery">Evidence</a>
+    <a href="#reviews">Margins</a>
+    <a href="#specs">Specs</a>
+    <a href="#asked">FAQ</a>
+    <a href="#play">Exit</a>
+  </nav>
+  <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">§</button>
+</header>
+<div id="mobileMenu" hidden>
+  <a href="#story">Notes</a>
+  <a href="#how">Method</a>
+  <a href="#terminal-section">Terminal</a>
+  <a href="#gallery">Evidence</a>
+  <a href="#reviews">Margins</a>
+  <a href="#specs">Specs</a>
+  <a href="#asked">FAQ</a>
+  <a href="#play">Exit</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="kicker"><span class="blink-dot"></span>Recovered notes · Syntax Komplex · p.1</p>
+      <h1 class="hero-title" aria-label="SYNTAX">
+        <span class="glitch-line" data-text="SYN" aria-hidden="true">SYN</span><br>
+        <span class="glitch-line" data-text="TAX" aria-hidden="true">TAX</span>
+      </h1>
+      <p class="hand-note">— whatever I write in ink, stays true. tested twice. don't test a third time.</p>
+      <p class="lede">Woke up on cold tile. No windows. One terminal humming on a desk that shouldn't have power. I typed <i>“door open”</i> as a joke. The lock clicked.</p>
+      <p class="lede2">A dream-dark game about bending systems. Type a line and the machine obeys — getting out takes creativity and intuition: dig out its secrets, find the way out.</p>
+      <div class="cta-row">
+        <a class="stamp-btn big dl" tabindex="0">Play the demo free</a>
+      </div>
+      <p class="small-meta">Windows-only demo · free download · no account, no cloud, no witness</p>
+      <div class="credibility" aria-hidden="true">
+        <span>slow horror</span><i>·</i><span>multiple endings</span><i>·</i><span>no combat</span><i>·</i><span>just nerves</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="terminal-card" id="heroTerminal">
+        <div class="term-head"><span>SYNTAX_2000 — ink.sys</span><span class="rec">● rec</span></div>
+        <div class="term-body">
+          <div class="term-line">&gt; komplex power: 4% <span class="dim">(don't ask)</span></div>
+          <div class="power-track" aria-hidden="true"><div class="power-fill"></div></div>
+          <div class="term-line">&gt; room-07 = <span class="red">“dark, locked, silent”</span></div>
+          <div class="term-line">&gt; strike <span class="grn">locked</span>, write <span class="grn">open</span> below ↓</div>
+        </div>
+        <form id="miniForm" autocomplete="off">
+          <label class="sr-only" for="miniInput">Type a line to rewrite the room</label>
+          <span aria-hidden="true">&gt;</span><input id="miniInput" placeholder="try: door open" maxlength="40" autocomplete="off">
+          <button type="submit">Run</button>
+        </form>
+        <div class="term-scene" id="miniScene" role="status" aria-live="polite">door: LOCKED. it knows you're here.</div>
+      </div>
+      <figure class="cover-fig tilt">
+        <img class="hero-img" src="assets/ss-6.jpg" alt="SYNTAX — the desk where it started" loading="eager" fetchpriority="high">
+        <figcaption>the desk. the lamp. the thing I shouldn't have typed. <span class="hand">smells like rain.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#story" aria-label="Scroll down to the notes"><span>scroll to read the file</span><i aria-hidden="true"></i></a>
+  <div class="ticker" aria-hidden="true"><span id="marquee">room-07 was silent until I wrote over it · the soap in the bathroom is not soap · keep one battery spare · trust the pull in your gut · rewrite your fate, one word at a time · room-07 was silent until I wrote over it ·&nbsp;</span></div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="section paper">
+  <p class="page-no"><span class="page-clip">p.2 — what happened</span></p>
+  <h2 class="strike-title">Woke up where the walls sweat.</h2>
+  <div class="cols">
+    <div>
+      <p class="dropcap">No dramatic intro. Tile, damp, a buzzing terminal. The file on screen described the room I was standing in — word for word. Dark. Locked. Silent.</p>
+      <p class="redacted-line">I changed one word and the <button class="redact" type="button" aria-label="Redacted word — hold to peek">██████</button> changed with it. I'm not writing which word first. You'll do it wrong.</p>
+      <p>The halls after that don't behave. Some rooms are kind: a fire, rain on glass. Some lean wrong and you feel it behind your teeth before you see anything. I started marking the kind ones on the back of my hand.</p>
+      <ul class="plain">
+        <li><span class="sec-no">§ 01</span> there is more than one way out of every room. The green lever taught me that.</li>
+        <li><span class="sec-no">§ 02</span> everything has something to say if you look twice. Even the soap.</li>
+        <li><span class="sec-no">§ 03</span> if your gut pulls, follow it. Sanity goes fast down here.</li>
+      </ul>
+      <p class="hand">P.S. if you find my spare battery, keep it. you'll need it.</p>
+    </div>
+    <figure class="polaroid tilt">
+      <img src="assets/ss-3.jpg" alt="SYNTAX room — a stain on the wall" loading="lazy" decoding="async">
+      <figcaption>west wing, that stain. <span class="hand">— it said “very wrong” and meant it</span></figcaption>
+    </figure>
+  </div>
+  <p class="tagline">filed under: slow horror · pixel rooms · choices that stick · multiple endings · no combat, just nerves</p>
+  <div class="tally" id="tallyBox"><span>tally, week three —</span><b>rooms mapped <span data-n="14">14</span></b><b>batteries kept <span data-n="3">3</span></b><b>levers pulled <span data-n="2">2</span></b><b>deaths <span data-n="23">23</span></b><b>soap understood <span data-n="0">0</span></b></div>
+</section>
+
+<div class="band b1" role="img" aria-label="The long brick hall, the fridge humming"><p><span class="pg">—</span> the long hall. the fridge hums. leave it humming.</p></div>
+
+<!-- METHOD -->
+<section id="how" class="section alt">
+  <p class="page-no"><span class="page-clip">p.3 — method, as I understand it</span></p>
+  <h2 class="strike-title">Three steps. Then improvise.</h2>
+  <div class="grid-3 steps">
+    <article class="note-card r1"><p class="n-no">STEP 01</p><h3>Read the room like a draft</h3><p>Check the terminal text against what's actually there. Door says <i>wooden [locked]</i>? The brackets are the lie. Note the exact wording.</p><p><code>door: wooden [locked]</code></p></article>
+    <article class="note-card r2"><p class="n-no">STEP 02</p><h3>Cross it out in ink</h3><p>One word at a time. Locked → open. Dark → lit. Don't get clever on your first night. Small edits hold better.</p><p><code>door = “open”</code></p></article>
+    <article class="note-card r3"><p class="n-no">STEP 03</p><h3>Live with what you wrote</h3><p>Heavy box through the door works. So does the side window nobody mentions. Pick either — the ink won't judge. The Komplex remembers which you picked.</p><p><code>result: yours</code></p></article>
+  </div>
+  <div class="cols-3-small">
+    <p><b>Leveling, no fighting.</b> Three quiet skills go up as you poke around. Good for people who hate combat but like dread.</p>
+    <p><b>Timeline on the wall.</b> I kept a tally per room so I'd know what I skipped. Bathroom took me two days. Soap. That's all I'll say.</p>
+    <p><b>Comfort is a resource.</b> Fire, rain, a working lamp. Sit a minute. Your head clears. Then keep moving.</p>
+  </div>
+</section>
+
+<div class="band b2" role="img" aria-label="The east wing, damp blue tile"><p><span class="pg">—</span> east wing. don't linger.</p></div>
+
+<!-- TERMINAL -->
+<section id="terminal-section" class="section paper">
+  <p class="page-no"><span class="page-clip">p.4 — try it here, small room, low stakes</span></p>
+  <h2 class="strike-title">The terminal. Go on, type.</h2>
+  <p class="sub">Type <code>help</code> if you get stuck. Suggested order: <i>read terminal → turn on light → open door → go north</i>.</p>
+  <div class="terminal-big" id="terminalBig">
+    <div class="term-head"><span>syntax://komplex/room-07 — live</span><span class="rec">● rec</span></div>
+    <div class="sanity-row" aria-hidden="true">
+      <span class="sanity-label">SANITY</span>
+      <div class="sanity-track"><div class="sanity-fill" id="sanityFill"></div></div>
+      <span class="sanity-pct" id="sanityPct">100%</span>
+    </div>
+    <div class="game-status" id="gameStatus" aria-hidden="true">door: LOCKED · light: OFF · batteries: 0 · terminal: unread</div>
+    <div id="gameLog" class="game-log" role="log" aria-live="polite" aria-label="Room-07 terminal output"></div>
+    <form id="gameForm" autocomplete="off">
+      <span class="prompt" aria-hidden="true">syntax&gt;</span>
+      <label class="sr-only" for="gameInput">Type a command</label>
+      <input id="gameInput" placeholder="e.g. look around" maxlength="60" autocomplete="off" spellcheck="false">
+      <button type="submit" aria-label="Run command">↵</button>
+    </form>
+    <div class="hint-row" id="hintRow">
+      <button data-cmd="look around">look around</button>
+      <button data-cmd="read terminal">read terminal</button>
+      <button data-cmd="turn on light">turn on light</button>
+      <button data-cmd="open door">open door</button>
+      <button data-cmd="go north">go north</button>
+      <button data-cmd="inventory">inventory</button>
+      <button data-cmd="save">save</button>
+    </div>
+  </div>
+  <p class="hand center">left = fire. right = don't. you were warned.</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section alt">
+  <p class="page-no"><span class="page-clip">p.5 — evidence taped to the wall</span></p>
+  <h2 class="strike-title">What the Komplex looks like.</h2>
+  <p class="sub">Saved locally so nothing rots. Click to stare longer. Arrow keys flip through.</p>
+  <div class="gallery" id="galleryGrid">
+    <figure><img src="assets/ss-0.jpg" alt="the phone question" loading="lazy" decoding="async"><figcaption>01 — I said yes. obviously.</figcaption></figure>
+    <figure><img src="assets/ss-7.jpg" alt="the skill trainer" loading="lazy" decoding="async"><figcaption>02 — three skills. no sword.</figcaption></figure>
+    <figure><img src="assets/ss-2.jpg" alt="blue tiled room" loading="lazy" decoding="async"><figcaption>03 — east wing, don't linger</figcaption></figure>
+    <figure><img src="assets/ss-3.jpg" alt="the stain" loading="lazy" decoding="async"><figcaption>04 — it was there before me</figcaption></figure>
+    <figure><img src="assets/ss-4.jpg" alt="my tally on the wall" loading="lazy" decoding="async"><figcaption>05 — my tally. still missing one.</figcaption></figure>
+    <figure><img src="assets/ss-5.jpg" alt="a kind room" loading="lazy" decoding="async"><figcaption>06 — the kind rooms. sit a minute.</figcaption></figure>
+    <figure><img src="assets/ss-1.jpg" alt="the setup screen" loading="lazy" decoding="async"><figcaption>07 — the setup asked for my blood type. I lied.</figcaption></figure>
+    <figure><img src="assets/ss-8.jpg" alt="global choice statistics" loading="lazy" decoding="async"><figcaption>08 — 38% took the secret door. I was one of them.</figcaption></figure>
+    <figure><img src="assets/ss-9.jpg" alt="the long brick hall" loading="lazy" decoding="async"><figcaption>09 — the long hall. the fridge hums. leave it humming.</figcaption></figure>
+  </div>
+  <p class="sub mt">motion studies — these move. same walls, worse feeling.</p>
+  <div class="gallery motion" id="motionGrid">
+    <figure><img src="assets/g-1.gif" alt="bedroom dialogue typing out" loading="lazy" decoding="async"><figcaption>m1 — the bedroom talks back. type carefully.</figcaption></figure>
+    <figure><img src="assets/g-2.gif" alt="the stain glitching in the dark" loading="lazy" decoding="async"><figcaption>m2 — the stain. don't stare too long.</figcaption></figure>
+    <figure><img src="assets/g-3.gif" alt="the green switch" loading="lazy" decoding="async"><figcaption>m3 — the green switch. pull it. pull the other one too.</figcaption></figure>
+    <figure><img src="assets/g-4.gif" alt="flashlight cone in a dark room" loading="lazy" decoding="async"><figcaption>m4 — bring light. the dark charges interest.</figcaption></figure>
+    <figure><img src="assets/g-5.gif" alt="terminal rewriting reality" loading="lazy" decoding="async"><figcaption>m5 — one word. the room obeys. don't test a third time.</figcaption></figure>
+    <figure><img src="assets/g-6.gif" alt="the fox in the corridor" loading="lazy" decoding="async"><figcaption>m6 — the fox walks. the system watches. keep moving.</figcaption></figure>
+  </div>
+</section>
+
+<!-- WATCH -->
+<section class="section" id="watch">
+  <p class="page-no"><span class="page-clip">p.6 — watch</span></p>
+  <h2 class="strike-title">See it move.</h2>
+  <p class="sub">Two tapes from the channel. Spoilers: mild. The soap stays secret. Press play — the static clears.</p>
+  <div class="video-row">
+    <div class="video-frame">
+      <button class="video-facade" type="button" data-video="-OrF7jtlQFQ" aria-label="Play SYNTAX Game Trailer (0:44)">
+        <img src="https://i.ytimg.com/vi/-OrF7jtlQFQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-OrF7jtlQFQ/hqdefault.jpg'" alt="SYNTAX Game Trailer thumbnail — room-07, the terminal humming" loading="lazy">
+        <span class="facade-chrome"><span class="facade-rec">● REC</span><span class="facade-time">00:44</span></span>
+        <span class="facade-play" aria-hidden="true">PLAY</span>
+      </button>
+    </div>
+    <div class="video-note">
+      <p class="tape">TAPE 01 — 0:44</p>
+      <h3>SYNTAX Game Trailer</h3>
+      <p>Cold open in room-07: the hum, the terminal, the first rewritten keyword. If the front page didn't sell you, these forty-four seconds will. Watch the room change its mind.</p>
+      <p class="tape"><a href="https://www.youtube.com/watch?v=-OrF7jtlQFQ" target="_blank" rel="noopener">watch on youtube →</a></p>
+    </div>
+  </div>
+  <div class="video-row flip">
+    <div class="video-frame">
+      <button class="video-facade" type="button" data-video="SYerMU5SdOg" aria-label="Play SYNTAX Gameplay (1:45)">
+        <img src="https://i.ytimg.com/vi/SYerMU5SdOg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SYerMU5SdOg/hqdefault.jpg'" alt="SYNTAX Gameplay thumbnail — a corridor and a door" loading="lazy">
+        <span class="facade-chrome"><span class="facade-rec">● REC</span><span class="facade-time">01:45</span></span>
+        <span class="facade-play" aria-hidden="true">PLAY</span>
+      </button>
+    </div>
+    <div class="video-note">
+      <p class="tape">TAPE 02 — 1:45</p>
+      <h3>SYNTAX Gameplay</h3>
+      <p>A full loop, uncut: read the terminal, wash the dark away, pick a door, pick a direction. Watch for the battery habit — you'll need it where this clip ends.</p>
+      <p class="tape"><a href="https://www.youtube.com/watch?v=SYerMU5SdOg" target="_blank" rel="noopener">watch on youtube →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- LEXICON -->
+<section class="section paper">
+  <p class="page-no"><span class="page-clip">p.7 — words we use down here</span></p>
+  <h2 class="strike-title">Margin lexicon.</h2>
+  <p class="sub">Copied from the back of my hand. Spelling is the least of our problems.</p>
+  <div class="grid-3 lex">
+    <div class="note-card r1"><p class="n-no">ink — <i>n.</i></p><p>Whatever's wet on the terminal. Cross a word out and the room obeys. Mostly.</p></div>
+    <div class="note-card r2"><p class="n-no">sanity — <i>n.</i></p><p>The flame. Fire and rain feed it. Darkness spends it. Spend wisely.</p></div>
+    <div class="note-card r3"><p class="n-no">battery — <i>n.</i></p><p>Small, hoarded, never enough. The terminal eats them. Keep one spare. Always.</p></div>
+    <div class="note-card r2"><p class="n-no">soap — <i>n.</i></p><p>Bathroom. Not soap. That is the whole entry. You'll see.</p></div>
+    <div class="note-card r3"><p class="n-no">lever — <i>n.</i></p><p>Green means go. There are two. Pulling both means 100%. Pull both.</p></div>
+    <div class="note-card r1"><p class="n-no">the pull — <i>n.</i></p><p>The tug behind your teeth when a room leans wrong. Follow it. It's never wrong about danger, only about timing.</p></div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs" class="section paper">
+  <p class="page-no"><span class="page-clip">p.8 — specs, plainly</span></p>
+  <h2 class="strike-title">Needs little. Gives a lot.</h2>
+  <div class="cols">
+    <div class="spec-block">
+      <div class="spec-row"><span class="spec-tag">MIN</span><p>Win 7 64-bit, i3-2100, 4GB RAM, Intel HD 3000, 200MB. It ran on my tired laptop.</p></div>
+      <div class="spec-row"><span class="spec-tag good">BETTER</span><p>Win 10, i5, 8GB, GTX 660, 1GB free.</p></div>
+      <div class="spec-row"><span class="spec-tag">EXTRAS</span><p>Single-player, achievements, cloud saves, controller + keyboard, subtitles. Windows only — no browser build.</p></div>
+    </div>
+    <div>
+      <p><b>Made by</b> an independent team. Unity. Adventure / puzzle / interactive fiction. Full release: <i>coming soon</i>, demo live now.</p>
+      <p class="hand">it showed at a couple festivals. deserved.</p>
+      <div class="spec-meter" aria-hidden="true">
+        <span>dread per megabyte</span>
+        <div class="spec-meter-track"><div class="spec-meter-fill"></div></div>
+        <span>comfort per battery</span>
+        <div class="spec-meter-track"><div class="spec-meter-fill low"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section alt">
+  <p class="page-no"><span class="page-clip">p.9 — margins, other hands</span></p>
+  <h2 class="strike-title">Notes left by others.</h2>
+  <div class="grid-3 quotes">
+    <blockquote class="note-card r2">“Writing a word and watching it turn real is a weird little thrill. I double-checked every single object.”<cite>— Iskaii</cite></blockquote>
+    <blockquote class="note-card r1">“I never leave comments. This one got me. That bathroom, though.”<cite>— gamer691223</cite></blockquote>
+    <blockquote class="note-card r3">“Creepy and tense at the same time? Somehow, yes.”<cite>— Proffy</cite></blockquote>
+    <blockquote class="note-card r3">“PEAK.”<cite>— SunLun</cite></blockquote>
+    <blockquote class="note-card r1">“Pulled both levers for 100%. Now I'm just waiting on the full build.”<cite>— mochipandie</cite></blockquote>
+    <blockquote class="note-card r2">“The word puzzles got me, and that timeline overview helps. The soap hint is real.”<cite>— Str3</cite></blockquote>
+    <blockquote class="note-card r3">“I spent 40 minutes just reading every object's dialogue. No regrets.”<cite>— lorehunter</cite></blockquote>
+    <blockquote class="note-card r1">“The sound design alone is worth the download. That drip...”<cite>— audionerd</cite></blockquote>
+  </div>
+</section>
+
+<!-- EXTRAS -->
+<section id="extras" class="section">
+  <p class="page-no"><span class="page-clip">p.10 — the 100% list &amp; workbench notes</span></p>
+  <h2 class="strike-title">For the thorough.</h2>
+  <p class="sub">Tap to ink them in. <span id="checkCount">0/7 inked</span> — saved in this browser.</p>
+  <div class="ink-progress" aria-hidden="true"><div class="ink-progress-fill" id="inkProgressFill"></div></div>
+  <ul class="check">
+    <li><label><input type="checkbox" data-k="c1"><span>Read the terminal</span></label></li>
+    <li><label><input type="checkbox" data-k="c2"><span>Turn on the light</span></label></li>
+    <li><label><input type="checkbox" data-k="c3"><span>Open the door</span></label></li>
+    <li><label><input type="checkbox" data-k="c4"><span>Pull the green lever</span></label></li>
+    <li><label><input type="checkbox" data-k="c5"><span>Pull the second lever</span></label></li>
+    <li><label><input type="checkbox" data-k="c6"><span>Learn the soap's secret</span></label></li>
+    <li><label><input type="checkbox" data-k="c7"><span>Pocket every battery</span></label></li>
+  </ul>
+  <div class="all-inked" id="allInked" hidden>
+    <p>THE KOMPLEX ACKNOWLEDGES YOU.</p>
+    <span>seven for seven. the walls are listening — proudly.</span>
+  </div>
+  <h2 class="mt">From the workbench.</h2>
+  <p class="sub">Pinned notes. No links, just news.</p>
+  <ul class="bench">
+    <li><b>v1.0.8</b> — hotfix, plus a 65 MB art book about design philosophy.</li>
+    <li><b>v1.0.7</b> — translation hotfix. Text holds.</li>
+    <li><b>save support</b> — progress finally survives closing the game.</li>
+  </ul>
+</section>
+
+<!-- FAQ -->
+<section id="asked" class="section">
+  <p class="page-no"><span class="page-clip">p.11 — asked often, answered once</span></p>
+  <h2 class="strike-title">Before you ask.</h2>
+  <details class="faq" open>
+    <summary>How scary are we talking?</summary>
+    <p>No jumpscare reel. It's the slow kind — a hallway that feels wrong before anything happens. Headphones help. So does pausing to breathe.</p>
+  </details>
+  <details class="faq">
+    <summary>How long is the demo?</summary>
+    <p>One careful evening. Two if you 100% every room like I tried. The bathroom alone took me two days.</p>
+  </details>
+  <details class="faq">
+    <summary>Windows only, really?</summary>
+    <p>Really. The demo itself is a Windows download — the little terminal on this page is just a toy I taped here. Small file, runs on tired laptops.</p>
+  </details>
+  <details class="faq">
+    <summary>I got eaten. Is that normal?</summary>
+    <p>Completely. Dying is how the Komplex teaches. The right-hand dark took me three times before I learned. Take the left.</p>
+  </details>
+  <details class="faq">
+    <summary>Can I rewrite my fate?</summary>
+    <p>That's the whole game. Pick a word, cross it out, live with what you write. The Komplex keeps the receipts.</p>
+  </details>
+  <details class="faq">
+    <summary>What do I type first?</summary>
+    <p>Read the terminal first — always. Then small words. <i>Locked → open</i> is the classic for a reason.</p>
+  </details>
+</section>
+
+<div class="band b3" role="img" aria-label="A kind room, rain on glass"><p><span class="pg">—</span> the kind rooms. sit a minute. then keep moving.</p></div>
+
+<!-- EXIT -->
+<section id="play" class="section paper exit">
+  <p class="page-no"><span class="page-clip">last page — exit</span></p>
+  <h2 class="strike-title">If you go in, leave a mark.</h2>
+  <p>Demo's free. Windows only — download and run, no browser build.</p>
+  <div class="cta-row">
+    <a class="stamp-btn big dl" tabindex="0">Download — free demo</a>
+  </div>
+  <p class="small-meta">SyntaxDemo.zip · ~169 MB · Windows 10/11 64-bit</p>
+  <p class="links">Elsewhere: <a href="https://www.youtube.com/@syntaxdemo" target="_blank" rel="noopener">YouTube</a></p>
+  <p class="hand">— if the door clicks on its own, run. — J.</p>
+</section>
+
+</main>
+
+<footer>
+  <span>SYNTAX — rewrite reality · file 07</span>
+  <span class="conn"><i class="conn-dot" aria-hidden="true"></i>connection: stable</span>
+  <span class="foot-right">
+    <button id="fxToggle" class="snd-toggle" type="button" aria-pressed="true">fx: on</button>
+    <button id="soundToggle" class="snd-toggle" type="button" aria-pressed="true">♪ sound on</button>
+    <a href="#top">↑ top</a>
+  </span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <figure>
+    <img alt="enlarged evidence photo">
+    <figcaption><span class="cap"></span><span class="lb-count"></span><button class="x" type="button">✕ close</button></figcaption>
+  </figure>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- KONAMI EASTER EGG -->
+<div id="konami" aria-hidden="true">
+  <img src="assets/g-6.gif" alt="">
+  <p>THE FOX WALKS.</p>
+  <span>the system watches. keep moving.</span>
+</div>
+
+<script src="app.js?v=14"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="80%">
+      <stop offset="0%" stop-color="#171310"/>
+      <stop offset="100%" stop-color="#0d0b09"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f29a48"/>
+      <stop offset="100%" stop-color="#d9722b"/>
+    </linearGradient>
+    <linearGradient id="furDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9722b"/>
+      <stop offset="100%" stop-color="#b8551f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- dark tile, matching the site -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="90" fill="none" stroke="#2a251f" stroke-width="6"/>
+
+  <!-- ears (behind head) -->
+  <polygon points="118,238 168,64 268,158" fill="url(#furDark)"/>
+  <polygon points="394,238 344,64 244,158" fill="url(#furDark)"/>
+  <polygon points="152,208 184,110 240,168" fill="#f5d9a8"/>
+  <polygon points="360,208 328,110 272,168" fill="#f5d9a8"/>
+
+  <!-- head -->
+  <circle cx="256" cy="296" r="158" fill="url(#fur)"/>
+
+  <!-- cheek fluff -->
+  <polygon points="64,296 152,258 152,334" fill="url(#fur)"/>
+  <polygon points="448,296 360,258 360,334" fill="url(#fur)"/>
+
+  <!-- sleepy eyes -->
+  <rect x="158" y="268" width="64" height="14" rx="7" fill="#231a12"/>
+  <rect x="290" y="268" width="64" height="14" rx="7" fill="#231a12"/>
+
+  <!-- muzzle -->
+  <ellipse cx="256" cy="384" rx="92" ry="54" fill="#f5d9a8"/>
+
+  <!-- nose -->
+  <polygon points="222,340 290,340 256,388" fill="#231a12" stroke-linejoin="round"/>
+</svg>
